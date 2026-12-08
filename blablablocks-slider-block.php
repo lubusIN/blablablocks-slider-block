@@ -2,11 +2,13 @@
 
 /**
  * Plugin Name:       Slider and Carousel Block – Responsive, Accessible
+ * Plugin URI:        https://lubus.in/blablablocks-slider-block
  * Description:       Slider Block is a WordPress plugin built specifically for the Block Editor, allowing you to create responsive sliders effortlessly.
  * Requires at least: 6.6
  * Requires PHP:      7.4
- * Version:           1.3.0
+ * Version:           1.3.1
  * Author:            Lubus
+ * Author URI:        https://lubus.in
  * License:           MIT
  * License URI:       https://www.gnu.org/licenses/MIT
  * Text Domain:       blablablocks-slider-block
