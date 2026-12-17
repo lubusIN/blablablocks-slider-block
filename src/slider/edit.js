@@ -166,7 +166,7 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 			pagPositionClass,
 		].join( ' ' ),
 		role: 'region',
-		'aria-roledescription': 'carousel',
+		'aria-roledescription': __( 'carousel', 'blablablocks-slider-block' ),
 		'aria-label': __( 'Slider block', 'blablablocks-slider-block' ),
 		style: {
 			...navigationStyles,
@@ -807,7 +807,7 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 								weight={ 500 }
 								upperCase
 							>
-								Color
+								{ __( 'Color', 'blablablocks-slider-block' ) }
 							</Heading>
 							<VStack
 								className="slider_color-support-panel"
@@ -883,7 +883,10 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 					>
 						<VStack>
 							<Text size={ '11px' } weight={ 500 } upperCase>
-								Position
+								{ __(
+									'Position',
+									'blablablocks-slider-block'
+								) }
 							</Text>
 							<AlignmentMatrixControl
 								className="bbb-slider-navigation-position"
@@ -1013,7 +1016,7 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 								weight={ 500 }
 								upperCase
 							>
-								Color
+								{ __( 'Color', 'blablablocks-slider-block' ) }
 							</Heading>
 							<VStack
 								className="slider_color-support-panel"
@@ -1067,7 +1070,10 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 					>
 						<VStack>
 							<Text size={ '11px' } weight={ 500 } upperCase>
-								Position
+								{ __(
+									'Position',
+									'blablablocks-slider-block'
+								) }
 							</Text>
 							<AlignmentMatrixControl
 								className="bbb-slider-pagination-position"

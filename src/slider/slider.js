@@ -226,7 +226,10 @@ const Slider = memo(
 							) ?? 'bottom-center' )
 					),
 					role: 'region',
-					'aria-roledescription': 'carousel',
+					'aria-roledescription': __(
+						'carousel',
+						'blablablocks-slider-block'
+					),
 					'aria-label': __(
 						'Slider block',
 						'blablablocks-slider-block'
