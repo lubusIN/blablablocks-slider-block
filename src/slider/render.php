@@ -408,7 +408,7 @@ if ($blabslbl_is_query_source) {
     );
 
 ?>
-    <div <?php echo wp_kses_data($blabslbl_wrapper_attributes); ?> role="region" aria-roledescription="carousel" aria-label="<?php echo esc_attr__('Slider block', 'blablablocks-slider-block'); ?>">
+    <div <?php echo wp_kses_data($blabslbl_wrapper_attributes); ?> role="region" aria-roledescription="<?php echo esc_attr__('carousel', 'blablablocks-slider-block'); ?>" aria-label="<?php echo esc_attr__('Slider block', 'blablablocks-slider-block'); ?>">
         <div class="swiper" <?php echo 'data-swiper="' . esc_attr(wp_json_encode($attributes)) . '"'; ?>>
             <?php
             if (is_string($blabslbl_post_template_html) && $blabslbl_post_template_html !== '' && $blabslbl_slide_count_for_padding > 0) {
@@ -447,7 +447,7 @@ $blabslbl_wrapper_attributes = get_block_wrapper_attributes(
 );
 
 ?>
-<div <?php echo wp_kses_data($blabslbl_wrapper_attributes); ?> role="region" aria-roledescription="carousel" aria-label="<?php echo esc_attr__('Slider block', 'blablablocks-slider-block'); ?>">
+<div <?php echo wp_kses_data($blabslbl_wrapper_attributes); ?> role="region" aria-roledescription="<?php echo esc_attr__('carousel', 'blablablocks-slider-block'); ?>" aria-label="<?php echo esc_attr__('Slider block', 'blablablocks-slider-block'); ?>">
     <div class="swiper" <?php echo 'data-swiper="' . esc_attr(wp_json_encode($attributes)) . '"'; ?>>
         <div class="swiper-wrapper">
             <?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
