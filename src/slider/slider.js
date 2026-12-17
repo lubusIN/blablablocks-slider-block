@@ -3,6 +3,7 @@
  */
 import clsx from 'clsx';
 import { memo, useCallback, useEffect, useRef } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
 import { useSelect, subscribe, select } from '@wordpress/data';
 import {
 	useBlockProps,
@@ -226,7 +227,10 @@ const Slider = memo(
 					),
 					role: 'region',
 					'aria-roledescription': 'carousel',
-					'aria-label': 'Slider block',
+					'aria-label': __(
+						'Slider block',
+						'blablablocks-slider-block'
+					),
 					style: { ...navigationStyles, padding: applyPadding },
 				} ) }
 			>

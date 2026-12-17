@@ -167,7 +167,7 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 		].join( ' ' ),
 		role: 'region',
 		'aria-roledescription': 'carousel',
-		'aria-label': 'Slider block',
+		'aria-label': __( 'Slider block', 'blablablocks-slider-block' ),
 		style: {
 			...navigationStyles,
 			padding: applyPadding,
@@ -411,7 +411,10 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 							{ ! isAutoSlidesPerView && (
 								<>
 									<ResponsiveDropdown
-										label="Slides Per View"
+										label={ __(
+											'Slides Per View',
+											'blablablocks-slider-block'
+										) }
 										attributes={ attributes }
 										setAttributes={ setAttributes }
 										responsiveKey="slidesPerView"
