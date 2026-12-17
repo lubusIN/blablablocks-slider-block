@@ -9,5 +9,6 @@
 	"supports": {
 		"html": false
 	},
+	"textdomain": "blablablocks-slider-block",
 	"editorScript": "file:./index.js"
 }
