@@ -99,6 +99,36 @@ if (!function_exists('blabslbl_resolve_color_value')) {
 }
 
 /**
+ * Sanitizes a value that will be printed as a CSS custom property value.
+ *
+ * Rejects anything that could terminate the declaration or inject extra ones
+ * (semicolons, braces, angle brackets, backslashes, comments, url() and similar functions).
+ *
+ * @param mixed $value Raw value.
+ * @return string|null Safe CSS value, or null when the value is unsafe.
+ */
+if (!function_exists('blabslbl_sanitize_css_value')) {
+    function blabslbl_sanitize_css_value($value)
+    {
+        if (is_int($value) || is_float($value)) {
+            return (string) $value;
+        }
+
+        if (!is_string($value)) {
+            return null;
+        }
+
+        $value = trim(wp_strip_all_tags($value));
+
+        if ('' === $value || preg_match('/[;{}<>\\\\]|\/\*|\*\/|url\s*\(|expression\s*\(|@import|javascript:/i', $value)) {
+            return null;
+        }
+
+        return $value;
+    }
+}
+
+/**
  * Generates a set of CSS variable mappings for navigation styles based on provided attributes.
  *
  * @param array $attributes The attributes used to customize navigation styles.
@@ -111,8 +141,9 @@ if (!function_exists('blabslbl_generate_navigation_styles')) {
 
         // Helper function to add a style with a fallback to default values
         $add_style = function ($key, $value, $default_value = null) use (&$styles) {
-            if (isset($value)) {
-                $styles[$key] = $value;
+            $safe_value = blabslbl_sanitize_css_value($value);
+            if (null !== $safe_value) {
+                $styles[$key] = $safe_value;
             } elseif (isset($default_value)) {
                 $styles[$key] = $default_value;
             }
@@ -346,8 +377,8 @@ foreach ($blabslbl_navigation_styles as $blabslbl_property => $blabslbl_value) {
     $blabslbl_style_string .= "$blabslbl_property:$blabslbl_value;";
 }
 
-$blabslbl_nav_position = isset($attributes['navigationPosition']) ? str_replace(' ', '-', $attributes['navigationPosition']) : 'center';
-$blabslbl_pag_position = isset($attributes['paginationPosition']) ? str_replace(' ', '-', $attributes['paginationPosition']) : 'bottom-center';
+$blabslbl_nav_position = isset($attributes['navigationPosition']) ? sanitize_html_class(str_replace(' ', '-', (string) $attributes['navigationPosition']), 'center') : 'center';
+$blabslbl_pag_position = isset($attributes['paginationPosition']) ? sanitize_html_class(str_replace(' ', '-', (string) $attributes['paginationPosition']), 'bottom-center') : 'bottom-center';
 
 $blabslbl_wrapper_classes = [
     "bbb-slider-nav-position-$blabslbl_nav_position",
