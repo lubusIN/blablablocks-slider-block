@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Plugin Name:       Slider and Carousel Block – Responsive, Accessible
  * Plugin URI:        https://lubus.in/blablablocks-slider-block
@@ -16,7 +15,7 @@
  * @package blablablocks-slider-block
  */
 
-if (! defined('ABSPATH')) {
+if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
@@ -25,24 +24,22 @@ if (! defined('ABSPATH')) {
  * Behind the scenes, it registers also all assets so they can be enqueued
  * through the block editor in the corresponding context.
  */
-function blabslbl_slider_block_init()
-{
-	register_block_type(__DIR__ . '/build/slider');
-	register_block_type(__DIR__ . '/build/slide');
+function blabslbl_slider_block_init() {
+	register_block_type( __DIR__ . '/build/slider' );
+	register_block_type( __DIR__ . '/build/slide' );
 }
-add_action('init', 'blabslbl_slider_block_init');
+add_action( 'init', 'blabslbl_slider_block_init' );
 
 /**
  * Enqueue editor assets for the slider block.
  */
-function blabslbl_slider_enqueue_editor_assets()
-{
+function blabslbl_slider_enqueue_editor_assets() {
 	wp_localize_script(
 		'blablablocks-slider-editor-script',
 		'BlablablocksData',
-		[
-			'assetsUrl' => plugin_dir_url(__FILE__) . 'assets',
-		]
+		array(
+			'assetsUrl' => plugin_dir_url( __FILE__ ) . 'assets',
+		)
 	);
 }
-add_action('enqueue_block_editor_assets', 'blabslbl_slider_enqueue_editor_assets');
+add_action( 'enqueue_block_editor_assets', 'blabslbl_slider_enqueue_editor_assets' );
