@@ -30,6 +30,7 @@ README.md
 babel.config.js
 composer.json
 composer.lock
+phpcs.xml.dist
 package-lock.json
 playwright.config.js
 playwright-report/
