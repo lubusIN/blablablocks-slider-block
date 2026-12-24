@@ -6,7 +6,7 @@
  * Description:       Slider Block is a WordPress plugin built specifically for the Block Editor, allowing you to create responsive sliders effortlessly.
  * Requires at least: 6.6
  * Requires PHP:      7.4
- * Version:           1.3.1
+ * Version:           1.4.0
  * Author:            Lubus
  * Author URI:        https://lubus.in
  * License:           MIT

@@ -2,7 +2,13 @@
  * Wordpress dependencies
  */
 import clsx from 'clsx';
-import { memo, useCallback, useEffect, useRef } from '@wordpress/element';
+import {
+	memo,
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+} from '@wordpress/element';
 import { useSelect, subscribe, select } from '@wordpress/data';
 import {
 	useBlockProps,
@@ -64,6 +70,33 @@ const Slider = memo(
 			[ clientId ]
 		);
 
+		const editorSwiperOptions = useMemo(
+			() => ( {
+				slidesPerViewMode: attributes.slidesPerViewMode,
+				slidesPerView: attributes.slidesPerView,
+				slidesSpacing: attributes.slidesSpacing,
+				speed: attributes.speed,
+				effects: attributes.effects,
+				autoplay: attributes.autoplay,
+				delay: attributes.delay,
+				navigation: attributes.navigation,
+				pagination: attributes.pagination,
+				loop: attributes.loop,
+			} ),
+			[
+				attributes.slidesPerViewMode,
+				attributes.slidesPerView,
+				attributes.slidesSpacing,
+				attributes.speed,
+				attributes.effects,
+				attributes.autoplay,
+				attributes.delay,
+				attributes.navigation,
+				attributes.pagination,
+				attributes.loop,
+			]
+		);
+
 		/**
 		 * Initialize the Swiper slider instance.
 		 */
@@ -80,12 +113,12 @@ const Slider = memo(
 				// Create a new Swiper instance.
 				swiperInstanceRef.current = SwiperInit(
 					swiperContainerRef.current,
-					{ ...attributes },
+					editorSwiperOptions,
 					editorDeviceType,
 					true
 				);
 			}
-		}, [ attributes, editorDeviceType, innerBlocks.length ] );
+		}, [ editorSwiperOptions, editorDeviceType, innerBlocks.length ] );
 
 		/**
 		 * Update the Swiper instance when slides are added, removed, or reordered.
