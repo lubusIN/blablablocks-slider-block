@@ -69,6 +69,7 @@ export function SwiperInit(
 	isEditor = false
 ) {
 	const isFadeEffect = options.effects === 'fade';
+	const simulateTouch = ! isEditor && ( options.simulateTouch ?? false );
 	const currentDeviceSettings = getDeviceSettings(
 		options,
 		deviceType,
@@ -86,13 +87,14 @@ export function SwiperInit(
 			pauseOnMouseEnter: true,
 		},
 		speed: options.speed ?? 300,
-		grabCursor: true,
+		grabCursor: simulateTouch,
 		observer: true,
 		observeParents: true,
 		loop: options.loop ?? false,
 		effect: options.effects ?? 'slide',
 		fadeEffect: { crossFade: true },
-		simulateTouch: false,
+		allowTouchMove: ! isEditor,
+		simulateTouch,
 		createElements: true,
 		setWrapperSize: true,
 		modules: [

@@ -110,4 +110,30 @@ describe( 'SwiperInit', () => {
 		container.listeners.focusout();
 		expect( instance.keyboard.disable ).toHaveBeenCalledTimes( 1 );
 	} );
+
+	test( 'disables mouse dragging and grab cursor by default and in the editor', () => {
+		const defaultContainer = createContainer();
+		SwiperInit( defaultContainer );
+
+		const defaultParameters = Swiper.mock.calls[ 0 ][ 1 ];
+		expect( defaultParameters.allowTouchMove ).toBe( true );
+		expect( defaultParameters.simulateTouch ).toBe( false );
+		expect( defaultParameters.grabCursor ).toBe( false );
+
+		const enabledFrontendContainer = createContainer();
+		SwiperInit( enabledFrontendContainer, { simulateTouch: true } );
+
+		const enabledFrontendParameters = Swiper.mock.calls[ 1 ][ 1 ];
+		expect( enabledFrontendParameters.allowTouchMove ).toBe( true );
+		expect( enabledFrontendParameters.simulateTouch ).toBe( true );
+		expect( enabledFrontendParameters.grabCursor ).toBe( true );
+
+		const editorContainer = createContainer();
+		SwiperInit( editorContainer, { simulateTouch: true }, 'Desktop', true );
+
+		const editorParameters = Swiper.mock.calls[ 2 ][ 1 ];
+		expect( editorParameters.allowTouchMove ).toBe( false );
+		expect( editorParameters.simulateTouch ).toBe( false );
+		expect( editorParameters.grabCursor ).toBe( false );
+	} );
 } );

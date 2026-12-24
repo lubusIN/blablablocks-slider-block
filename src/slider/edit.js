@@ -280,6 +280,7 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 			mobile: true,
 		},
 		loop: false,
+		simulateTouch: false,
 	};
 
 	return hasInnerBlocks ? (
@@ -691,6 +692,35 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 							label={ __( 'Loop', 'blablablocks-slider-block' ) }
 							onChange={ ( value ) =>
 								setAttributes( { loop: value } )
+							}
+						/>
+					</ToolsPanelItem>
+					<ToolsPanelItem
+						label={ __(
+							'Drag to Slide',
+							'blablablocks-slider-block'
+						) }
+						hasValue={ () =>
+							( attributes.simulateTouch ?? false ) !==
+							defaultSettings.simulateTouch
+						}
+						onDeselect={ () =>
+							setAttributes( { simulateTouch: false } )
+						}
+					>
+						<ToggleControl
+							__nextHasNoMarginBottom
+							help={ __(
+								'Allow dragging slides on the frontend and show a grab cursor. Disable if users need to select or copy text inside slides.',
+								'blablablocks-slider-block'
+							) }
+							checked={ attributes.simulateTouch ?? false }
+							label={ __(
+								'Drag to Slide',
+								'blablablocks-slider-block'
+							) }
+							onChange={ ( value ) =>
+								setAttributes( { simulateTouch: value } )
 							}
 						/>
 					</ToolsPanelItem>

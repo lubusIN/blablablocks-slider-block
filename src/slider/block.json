@@ -136,6 +136,10 @@
 			"type": "boolean",
 			"default": false
 		},
+		"simulateTouch": {
+			"type": "boolean",
+			"default": false
+		},
 		"navigationColor": {
 			"type": "object",
 			"properties": {
