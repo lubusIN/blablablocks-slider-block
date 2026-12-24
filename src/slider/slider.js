@@ -258,8 +258,14 @@ const Slider = memo(
 							) ?? 'bottom-center' )
 					),
 					role: 'region',
-					'aria-roledescription': 'carousel',
-					'aria-label': 'Slider block',
+					'aria-roledescription': __(
+						'carousel',
+						'blablablocks-slider-block'
+					),
+					'aria-label': __(
+						'Slider block',
+						'blablablocks-slider-block'
+					),
 					style: { ...navigationStyles, padding: applyPadding },
 				} ) }
 			>
