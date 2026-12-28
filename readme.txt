@@ -4,7 +4,7 @@ Tags:              slider, slider block, carousel, image slider, gutenberg block
 Requires at least: 6.6
 Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        1.4.0
+Stable tag:        1.4.1
 License:           MIT
 License URI:       https://www.gnu.org/licenses/MIT
 
@@ -205,6 +205,10 @@ Yes! BlaBlaBlocks Slider Block is open source and free under the MIT license.
 3. Activate through the **Plugins** screen in WordPress.
 
 == Changelog ==
+
+= 1.4.1 =
+* Fixed RTL navigation arrows overlapping or pointing in the wrong direction on both the frontend and block editor.
+* Improved RTL support for slides, controls, and transitions.
 
 = 1.4.0 =
 * Added **Drag to Slide** setting (`simulateTouch`) to allow dragging slides with a grab cursor on the frontend (disabled by default to preserve text selection).

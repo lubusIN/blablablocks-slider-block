@@ -6,7 +6,7 @@
  * Description:       Slider Block is a WordPress plugin built specifically for the Block Editor, allowing you to create responsive sliders effortlessly.
  * Requires at least: 6.6
  * Requires PHP:      7.4
- * Version:           1.4.0
+ * Version:           1.4.1
  * Author:            Lubus
  * Author URI:        https://lubus.in
  * License:           MIT
@@ -33,7 +33,7 @@ function blabslbl_slider_block_init()
 		'blablablocks-slider-swiper',
 		plugin_dir_url(__FILE__) . 'build/slider/swiper-bundle.min.css',
 		[],
-		file_exists($swiper_css_path) ? (string) filemtime($swiper_css_path) : '1.4.0'
+		file_exists($swiper_css_path) ? (string) filemtime($swiper_css_path) : '1.4.1'
 	);
 
 	register_block_type(__DIR__ . '/build/slider');
