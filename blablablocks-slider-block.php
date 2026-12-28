@@ -27,6 +27,15 @@ if (! defined('ABSPATH')) {
  */
 function blabslbl_slider_block_init()
 {
+	$swiper_css_path = __DIR__ . '/build/slider/swiper-bundle.min.css';
+
+	wp_register_style(
+		'blablablocks-slider-swiper',
+		plugin_dir_url(__FILE__) . 'build/slider/swiper-bundle.min.css',
+		[],
+		file_exists($swiper_css_path) ? (string) filemtime($swiper_css_path) : '1.4.0'
+	);
+
 	register_block_type(__DIR__ . '/build/slider');
 	register_block_type(__DIR__ . '/build/slide');
 }
