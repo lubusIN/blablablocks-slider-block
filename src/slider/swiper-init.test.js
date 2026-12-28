@@ -136,4 +136,43 @@ describe( 'SwiperInit', () => {
 		expect( editorParameters.simulateTouch ).toBe( false );
 		expect( editorParameters.grabCursor ).toBe( false );
 	} );
+
+	test( 'sets dir="rtl" on the container when initialized inside an RTL document', () => {
+		const rtlContainer = {
+			...createContainer(),
+			setAttribute: jest.fn(),
+			closest: jest.fn( () => null ),
+			ownerDocument: {
+				documentElement: { dir: 'rtl' },
+				defaultView: {
+					getComputedStyle: jest.fn( () => ( {
+						direction: 'rtl',
+					} ) ),
+				},
+			},
+		};
+
+		SwiperInit( rtlContainer, {}, 'Desktop', true );
+		expect( rtlContainer.setAttribute ).toHaveBeenCalledWith(
+			'dir',
+			'rtl'
+		);
+
+		const explicitLtrContainer = {
+			...createContainer(),
+			setAttribute: jest.fn(),
+			closest: jest.fn( () => ( { getAttribute: () => 'ltr' } ) ),
+			ownerDocument: {
+				documentElement: { dir: 'rtl' },
+				defaultView: {
+					getComputedStyle: jest.fn( () => ( {
+						direction: 'rtl',
+					} ) ),
+				},
+			},
+		};
+
+		SwiperInit( explicitLtrContainer, {}, 'Desktop', true );
+		expect( explicitLtrContainer.setAttribute ).not.toHaveBeenCalled();
+	} );
 } );

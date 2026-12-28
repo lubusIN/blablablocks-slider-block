@@ -300,3 +300,85 @@ test( 'creates slides from multiple Media Library images without Gallery mode', 
 	blocks = await publishAndReload( admin, editor );
 	expect( blocks[ 0 ].innerBlocks ).toHaveLength( 2 );
 } );
+
+test( 'renders non-overlapping, working navigation arrows in RTL mode', async ( {
+	admin,
+	editor,
+	page,
+} ) => {
+	await admin.createNewPost( { title: 'Slider RTL E2E test' } );
+	await editor.setContent( `
+<!-- wp:blablablocks/slider {"autoplay":false,"navigationPosition":"center center"} -->
+<!-- wp:blablablocks/slide -->
+<div class="wp-block-blablablocks-slide swiper-slide"><!-- wp:paragraph -->
+<p>First RTL slide</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:blablablocks/slide -->
+
+<!-- wp:blablablocks/slide -->
+<div class="wp-block-blablablocks-slide swiper-slide"><!-- wp:paragraph -->
+<p>Second RTL slide</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:blablablocks/slide -->
+<!-- /wp:blablablocks/slider -->` );
+
+	postId = await editor.publishPost();
+	expect( postId ).toBeTruthy();
+
+	// Enable RTL direction and swap in the compiled RTL stylesheet before Swiper initializes.
+	await page.addInitScript( () => {
+		document.addEventListener(
+			'DOMContentLoaded',
+			() => {
+				document.documentElement.setAttribute( 'dir', 'rtl' );
+				document
+					.querySelectorAll( 'link[rel="stylesheet"]' )
+					.forEach( ( link ) => {
+						if (
+							link.href.includes( 'build/slider/style-index.css' )
+						) {
+							link.href = link.href.replace(
+								'style-index.css',
+								'style-index-rtl.css'
+							);
+						}
+					} );
+			},
+			true
+		);
+	} );
+
+	await page.goto( `/?p=${ postId }` );
+	const slider = page.getByRole( 'region', { name: 'Slider block' } );
+	const swiper = slider.locator( '.swiper' );
+	const prevButton = slider.locator( '.swiper-button-prev' );
+	const nextButton = slider.locator( '.swiper-button-next' );
+
+	await expect( slider ).toBeVisible();
+	await expect
+		.poll( () => swiper.evaluate( ( element ) => !! element.swiper ) )
+		.toBe( true );
+	await expect
+		.poll( () =>
+			swiper.evaluate( ( element ) => element.swiper.rtlTranslate )
+		)
+		.toBe( true );
+
+	await expect( prevButton ).toBeVisible();
+	await expect( nextButton ).toBeVisible();
+
+	const prevBox = await prevButton.boundingBox();
+	const nextBox = await nextButton.boundingBox();
+
+	expect( prevBox ).toBeTruthy();
+	expect( nextBox ).toBeTruthy();
+	// In RTL, prev sits on the right (inline-start) and next sits on the left (inline-end) with no overlap.
+	expect( prevBox.x ).toBeGreaterThan( nextBox.x + nextBox.width );
+
+	await nextButton.click();
+	await expect
+		.poll( () =>
+			swiper.evaluate( ( element ) => element.swiper.activeIndex )
+		)
+		.toBe( 1 );
+} );
