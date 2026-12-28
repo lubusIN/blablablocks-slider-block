@@ -53,6 +53,43 @@ function getDeviceSettings( options, deviceType, isFadeEffect, container ) {
 }
 
 /**
+ * Detect whether the slider container is rendered in an RTL context.
+ * Uses the container's own document/window so it works inside the block editor iframe.
+ *
+ * @param {Element} container - The HTML container element for the Swiper.
+ * @return {boolean} True when the container resolves to RTL direction.
+ */
+function isRtlContainer( container ) {
+	if ( ! container ) {
+		return false;
+	}
+
+	const dirEl =
+		typeof container.closest === 'function'
+			? container.closest( '[dir]' )
+			: null;
+	const explicitDir = dirEl?.getAttribute?.( 'dir' )?.toLowerCase();
+
+	if ( explicitDir === 'rtl' || explicitDir === 'ltr' ) {
+		return explicitDir === 'rtl';
+	}
+
+	const ownerDoc = container.ownerDocument;
+	const ownerView = ownerDoc?.defaultView;
+
+	if ( ownerView?.getComputedStyle ) {
+		const computedDir = ownerView
+			.getComputedStyle( container )
+			?.direction?.toLowerCase();
+		if ( computedDir === 'rtl' || computedDir === 'ltr' ) {
+			return computedDir === 'rtl';
+		}
+	}
+
+	return ownerDoc?.documentElement?.dir?.toLowerCase() === 'rtl';
+}
+
+/**
  * Initialize the Swiper slider.
  *
  * @param {Element} container  - The HTML container element for the Swiper.
@@ -135,6 +172,14 @@ export function SwiperInit(
 				container
 			),
 		};
+	}
+
+	// Ensure Swiper detects RTL even inside the block editor iframe.
+	if (
+		isRtlContainer( container ) &&
+		typeof container.setAttribute === 'function'
+	) {
+		container.setAttribute( 'dir', 'rtl' );
 	}
 
 	const swiperInstance = new Swiper( container, parameters );
